@@ -6,7 +6,7 @@ from stats import Stats
 def main() -> None:
     '''Entry point to read, analyze, and generate report on book file text.'''
     file = "books/frankenstein.txt"
-    text = IOHelpers.get_book(file_path)
+    text = IOHelpers.get_book(file)
 
     book_found = text is not None
     words, letters = Stats.analyze(text) if text is not None else (0, {})

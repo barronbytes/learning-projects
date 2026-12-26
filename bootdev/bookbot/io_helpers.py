@@ -7,14 +7,14 @@ class IOHelpers:
         try:
             with open(file, mode="r", encoding="utf-8") as f:
                 return f.read()
-            except FileNotFoundError:
-                return None
+        except FileNotFoundError:
+            return None
 
     @staticmethod
     def generate_report(
         file: str,
         book_found: bool,
-        words: int
+        words: int,
         letters: dict[str, int],
     ) -> None:
         '''Creates report of letter frequency counts from text read.'''
