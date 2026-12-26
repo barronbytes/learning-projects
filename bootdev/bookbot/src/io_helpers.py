@@ -25,3 +25,4 @@ class IOHelpers:
         print(f"Word count: {words}")
         print(lines)
         print("--- End report ---")
+

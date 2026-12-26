@@ -48,3 +48,4 @@ class Stats:
         unsorted_letters_count = cls.get_letters_unsorted(book)
         sorted_letters_count = cls.get_letters_sorted(unsorted_letters_count)
         return words_count, sorted_letters_count
+
