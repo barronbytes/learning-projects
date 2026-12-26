@@ -35,3 +35,15 @@ class Stats:
         '''
         return dict(sorted(unsorted_letters.items(), key=lambda item: item[1], reverse=True))
 
+    @classmethod
+    def analyze(cls, book: str) -> tuple[int, dict[str, int]]:
+        ''' Returns word count and sorted letter frequency count.
+            Parameters:
+                book (str): The entire book content
+            Returns:
+                words_count (int), letters_count (dict: str, int): Count of letters and map of letter to frequency count
+        '''
+        words_count = cls.get_word_count(book)
+        unsorted_letters_count = cls.get_letters_unsorted(book)
+        sorted_letters_count = cls.get_letters_sorted(unsorted_letters_count)
+        return words_count, letters_count
