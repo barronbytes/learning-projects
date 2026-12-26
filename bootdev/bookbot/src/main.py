@@ -1,6 +1,6 @@
 # Created on: 05-18-2024
-from io_helpers import IOHelpers
-from stats import Stats
+from .io_helpers import IOHelpers
+from .stats import Stats
 
 
 def main() -> None:
