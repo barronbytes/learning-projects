@@ -1,104 +1,83 @@
-# Asteroids [🏡](https://github.com/barronbytes/mini-projects/tree/main)
+# Asteroids
 
-This project is a retro-style Asteroids game built with Python's Pygame. The end result was converted to a browser-compatible format using Pygbag and deployed on GitHub Pages.
-
-## Visit The Site [🔝](#asteroids-)
+A retro-style arcade game where you pilot a ship, dodge asteroids, and shoot them into smaller pieces. Built with Pygame, converted to run in the browser with Pygbag, and deployed on GitHub Pages.
 
 Feel free to check out the [project here](https://barronbytes.github.io/asteroids/)!
 
 <!-- HTML image tag to control size -->
 <img src="images/asteroids_game.PNG" alt="Asteroids Game Screenshot" width="80%">
 
-## Features [🔝](#asteroids-)
+## Tech Stack
 
-- **Pygame:** Utilized to create 5 classes for game environment.
+- **Frontend:** Pygame, Pygbag (WebAssembly build)
+- **Backend:** Python
 
-## Prerequisites [🔝](#asteroids-)
+## Project Structure
 
-Before running this project locally, ensure you have the following installed:
+```text
+asteroids/
+├── build/                  # Pygbag web build output
+├── images/                 # README screenshot
+├── .gitignore
+├── README.md
+├── asteroid.py             # Asteroid movement and splitting
+├── asteroid_field.py       # Spawns asteroids at screen edges
+├── circle_shape.py         # Abstract base class with collision detection
+├── constants.py            # Screen, asteroid, player, and shot settings
+├── main.py                 # Entry point and game loop
+├── player.py               # Player ship controls and shooting
+├── player_shot.py          # Shots fired by the player
+└── requirements.txt        # Python dependencies
 
-- Python (version 2.6.1 or above)
-- Pygame module
-- VcXsrv (if running WSL--instructions below)
-- Pygbag (will need this to create web-ready version of project)
-
-## Installations [🔝](#asteroids-)
-
-### Pygame Setup [🔝](#asteroids-)
-
-1. Setup virtual environment:
-``` bash
-python3 -m venv venv
-source venv/bin/activate
+# Before running this project locally, ensure you have the following installed:
+- Python 3.10–3.13
+- Pygame 2.6.1+
+- uv 0.14.0+
+- pygbag 0.9.2+
 ```
-2. Install Pygame using requirements.txt file:
-``` bash
+
+## Quick Start
+
+Set up a virtual environment and install dependencies from the repo root:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate    # macOS/Linux
+venv\Scripts\activate       # Windows (use instead of the line above)
 pip install -r requirements.txt
 ```
-3. Verify Pygame installation:
-``` bash
-python3 -m pygame
+
+## Usage
+
+Run the game from the repo root:
+
+```bash
+python3 main.py
 ```
 
-### VcXsrv Setup [🔝](#asteroids-)
+Build and serve the web version from the repo root:
 
-1. Open the PowerShell (not Linux) terminal and ensure you have WSL2 installed with this command:
-``` powershell
-wsl --version # This will verify if installed
-wsl --install -d Ubuntu # Run this line only if not installed
+```bash
+pip install "pygbag>=0.9.2"
+pygbag .
 ```
-2. Install [VcXsrv](https://vcxsrv.com/) on Windows. [This medium article](https://medium.com/@youngtuo/run-pygame-through-wsl2-in-3-steps-2ee0b776dbaa) provides detailed installation steps.
-3. Open the Linux terminal, and save changes to the configuration file.
-``` bash
-nano ~/.bashrc # Opens config file
-export DISPLAY=$(grep nameserver /etc/resolv.conf | awk '{print $2}'):0.0 # Save to end of file
-source ~/.bashrc # Applies changes
-```
-4. Use the Linux terminal to confirm changes work properly. (A popup window of eyes should open if everything works.)
-``` bash
-sudo apt update
-sudo apt install x11-apps # 11 are numbers
-xeyes
-```
-5. This works the first time. On subsequent attempts to run your code, you should **ALWAYS** open a new session of VcXsrv. You do this by launching the **XLaunch** app.
 
-### Pygbag Setup [🔝](#asteroids-)
+Then open `http://localhost:8000` in your browser.
 
-1. Be inside project folder before using Linux commands
-2. Linux (update package manager): sudo apt update
-3. Linux (virtual environment): python3 -m venv myenv && source myenv/bin/activate
-4. Linux (install pygbag): pip install pygbag
-5. Linux (verify install): pygbag --version
-6. Edit **main.py** file only as instructed by the [pygbag community](https://pygame-web.github.io/wiki/pygbag/).
-7. Linux (convert files): **pygbag .**
+Game controls:
+- **Move forward:** `W` or `↑`
+- **Move backward:** `S` or `↓`
+- **Rotate left:** `A` or `←`
+- **Rotate right:** `D` or `→`
+- **Shoot:** `Spacebar`
+- **Quit:** `Esc`, or close the window (desktop version only)
 
-## Usage (How To Play!) [🔝](#asteroids-)
+## Roadmap
 
-Use keyboard strokes to control spaceship:
-- Move up: *w* or *up* arrow
-- Move down: *s* or *down* arrow
-- Move left: *a* or *left* arrow
-- Move right: *d* or *right* arrow
-- Shot asteroids: *spacebar*
+May improve upon MVP in the following ways:
+- Multiple lives per game
+- Touchscreen input for mobile and tablet users
 
-User keyboard or mouse actions to exit game:
-- Click upper righthand corner 'X' to close game browser (only works on pygame version)
-- Click **Esc** button (works on both pygame and web version)
+## Credits
 
-## Development Roadmap [🔝](#asteroids-)
-
-### Setbacks
-
-This was my first project using both **vector math** and **Pygame**. While I referred to Pygame's documentation throughout the project, [Boot.dev](https://www.boot.dev/) provided significant guidance in teaching me how to use the library effectively. This project allowed me to wrestle with game design decisions.
-
-### Successes
-
-I applied object-oriented programming concepts (like abstract classes and inheritance) and functional programming techniques, while also improving the project's documentation. After realizing Pygame cannot run in browsers, I discovered [Pygbag, a tool for converting Python to WebAssembly](https://pygame-web.github.io/wiki/pygbag/), and used the newly converted files [to deploy the game on GitHub Pages](https://docs.github.com/en/pages).
-
-### Improvements
-
-The project's features and deployment model can be improved. Game logic can be updated to track leaderboard scores, monitor game lives, and support touchscreen input for mobile and tablet users. Additionally, my initial attempt to use a YAML file for continuous deployment failed. [Pygbag provides deployment documentation](https://pygame-web.github.io/wiki/publishing/github.io/) for using YAML files and GitHub Actions for this deployment model.
-
-## Credits & Contributing [🔝](#asteroids-)
-
-Thank you [boot.dev](https://www.boot.dev/) for providing an online back-end learning platform with integrated project ideas. Contributions are welcome! Feel free to submit a pull request to improve the project or open an issue to report any problems.
+Guided by [Boot.dev](https://www.boot.dev).
