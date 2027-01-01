@@ -18,15 +18,16 @@ Feel free to check out the [project here](https://barronbytes.github.io/asteroid
 asteroids/
 ├── build/                  # Pygbag web build output
 ├── images/                 # README screenshot
+├── src/
+│   ├── asteroid.py         # Asteroid movement and splitting
+│   ├── asteroid_field.py   # Spawns asteroids at screen edges
+│   ├── circle_shape.py     # Abstract base class with collision detection
+│   ├── constants.py        # Screen, asteroid, player, and shot settings
+│   ├── main.py             # Entry point and game loop
+│   ├── player.py           # Player ship controls and shooting
+│   └── player_shot.py      # Shots fired by the player
 ├── .gitignore
 ├── README.md
-├── asteroid.py             # Asteroid movement and splitting
-├── asteroid_field.py       # Spawns asteroids at screen edges
-├── circle_shape.py         # Abstract base class with collision detection
-├── constants.py            # Screen, asteroid, player, and shot settings
-├── main.py                 # Entry point and game loop
-├── player.py               # Player ship controls and shooting
-├── player_shot.py          # Shots fired by the player
 └── requirements.txt        # Python dependencies
 
 # Before running this project locally, ensure you have the following installed:
@@ -52,17 +53,17 @@ pip install -r requirements.txt
 Run the game from the repo root:
 
 ```bash
-python3 main.py
+python3 src/main.py
 ```
 
 Build and serve the web version from the repo root:
 
 ```bash
 pip install "pygbag>=0.9.2"
-pygbag .
+pygbag src
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open `http://localhost:8000` in your browser. New build files are saved to `src/build/`.
 
 Game controls:
 - **Move forward:** `W` or `↑`
